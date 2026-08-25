@@ -113,8 +113,8 @@
 
         function sendQuickReply(text) {
           if (isLoading) return;
-          // Strip emoji prefix for clean matching, keep original for display
-          const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}]/gu, "").trim();
+          // Strip emoji prefix — all chips are "emoji word(s)", grab text after first space
+          const cleanText = text.includes(" ") ? text.slice(text.indexOf(" ") + 1) : text;
           const userChat = [
             ...messages,
             {
