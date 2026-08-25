@@ -212,6 +212,43 @@ body {
   }
 }
 
+/* ---- Tablet (≤768px) ---- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 20px;
+    gap: 10px;
+  }
+
+  .navbar-links {
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .jhagit-blink-wrap {
+    padding: 6px 20px 0;
+  }
+
+  .chat-main-container {
+    width: calc(100% - 24px);
+    height: calc(100dvh - 160px);
+    margin-top: 20px;
+  }
+
+  .chat-text {
+    max-width: 70%;
+  }
+
+  .chat-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ---- Mobile (≤600px) ---- */
 @media (max-width: 600px) {
   .navbar {
     padding: 12px 16px;
@@ -221,6 +258,7 @@ body {
 
   .navbar-title {
     align-items: center;
+    width: 100%;
   }
 
   .navbar-sub {
@@ -231,6 +269,7 @@ body {
   .navbar-links {
     justify-content: center;
     gap: 8px;
+    width: 100%;
   }
 
   .nav-link {
@@ -246,11 +285,12 @@ body {
     max-width: 100%;
     text-align: center;
     line-height: 1.4;
+    font-size: 12px;
   }
 
   .chat-main-container {
     width: calc(100% - 20px);
-    height: calc(100dvh - 180px);
+    height: calc(100dvh - 200px);
     margin-top: 16px;
   }
 
@@ -280,4 +320,69 @@ body {
     margin-right: 6px;
     margin-left: 6px;
   }
+
+  .chat-message-spread {
+    margin-bottom: 12px;
+  }
 }
+
+/* ---- Ultra-small (≤360px) ---- */
+@media (max-width: 360px) {
+  .navbar {
+    padding: 10px 10px;
+  }
+
+  .navbar-name {
+    font-size: 16px;
+  }
+
+  .navbar-sub {
+    font-size: 11px;
+    max-width: 260px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    padding: 5px 7px;
+    border-radius: 8px;
+  }
+
+  .jhagit-blink {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .chat-main-container {
+    width: calc(100% - 12px);
+    height: calc(100dvh - 220px);
+    margin-top: 12px;
+  }
+
+  .chat-input {
+    padding: 10px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .chat-send-button {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+
+  .chat-text {
+    max-width: 85%;
+    padding: 8px 10px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .chat-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 4px;
+    margin-left: 4px;
+  }
+}
+
