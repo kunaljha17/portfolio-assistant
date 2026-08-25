@@ -238,7 +238,103 @@ const chatbotResponses = [
     response:
       "You're very welcome! 😊 Anything else you'd like to know about Kunal?"
   },
- 
+
+  {
+    keywords: ["yes", "yeah", "yep", "yup", "sure", "of course"],
+    response:
+      "Great! 😄 Go ahead and ask me anything — about Kunal's skills, projects, education, or career goals!"
+  },
+
+  {
+    keywords: ["no", "nope", "nah", "not really"],
+    response:
+      "No worries! 😊 If anything comes to mind later, just drop a question. I'm always here!"
+  },
+
+  {
+    keywords: ["nice", "cool", "awesome", "great", "amazing", "wonderful", "fantastic"],
+    response:
+      "Glad you think so! 🎉 Want to explore more about Kunal's work — maybe his projects or skills?"
+  },
+
+  {
+    keywords: ["good", "good job", "well done", "impressive"],
+    response:
+      "Thanks! Kunal puts real effort into everything he builds 💪 Want to know about a specific project like jhaGit or Nestify?"
+  },
+
+  {
+    keywords: ["okay", "ok", "k", "alright", "aight"],
+    response:
+      "Alright! 👍 Let me know if there's anything else you'd like to ask about Kunal."
+  },
+
+  {
+    keywords: ["lol", "haha", "hehe", "lmao", "rofl", "😂"],
+    response:
+      "Haha 😄 Glad I could make you smile! Anything else you want to know about Kunal?"
+  },
+
+  {
+    keywords: ["how are you", "how r u", "how you doing", "how's it going"],
+    response:
+      "I'm doing great, thanks for asking! 😊 I'm just a chatbot, but I'm always happy to chat about Kunal. What would you like to know?"
+  },
+
+  {
+    keywords: ["what's up", "whats up", "sup", "wassup"],
+    response:
+      "Not much — just here waiting to tell you about Kunal's awesome work! 🚀 Ask me about his projects, skills, or anything else!"
+  },
+
+  {
+    keywords: ["wow", "whoa", "woah", "damn"],
+    response:
+      "Right?! 🤩 Kunal's been putting in a lot of work. Want to dive deeper into any of his projects or skills?"
+  },
+
+  {
+    keywords: ["help", "help me", "what can i ask", "menu", "options"],
+    response:
+      "Sure! Here's what I can help with:\n👨‍💻 About Kunal\n🎓 Education\n🛠️ Skills & Technologies\n🚀 Projects (jhaGit, Nestify)\n🤖 AI/ML Journey\n💼 Career & Internship\n📞 Contact Info\n\nJust type or tap any topic!"
+  },
+
+  {
+    keywords: ["hmm", "hmmm", "let me think", "thinking"],
+    response:
+      "Take your time! 🤔 I'll be right here whenever you're ready to ask something about Kunal."
+  },
+
+  {
+    keywords: ["really", "seriously", "for real"],
+    response:
+      "Absolutely! 😄 Everything I share here comes straight from Kunal's portfolio and experience. Ask me anything!"
+  },
+
+  {
+    keywords: ["tell me more", "more", "continue", "go on", "elaborate"],
+    response:
+      "Sure! What would you like to explore further? Kunal's projects, his DSA journey, AI/ML roadmap, or something else? Just ask! 🚀"
+  },
+
+  {
+    keywords: ["good morning", "morning"],
+    response:
+      "Good morning! ☀️ Ready to explore Kunal's portfolio? Fire away with your questions!"
+  },
+
+  {
+    keywords: ["good night", "night", "gn"],
+    response:
+      "Good night! 🌙 Thanks for visiting Kunal's portfolio. Sweet dreams — and come back anytime!"
+  },
+
+  {
+    keywords: ["sorry", "my bad", "apologies"],
+    response:
+      "No need to apologize! 😊 Just go ahead and ask whatever you'd like about Kunal."
+  },
+
   {
     keywords: ["bye", "goodbye", "see you"],
     response:

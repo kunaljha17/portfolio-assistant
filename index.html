@@ -111,23 +111,70 @@
           }, 1000);
         }
 
+        function sendQuickReply(text) {
+          if (isLoading) return;
+          const userChat = [
+            ...messages,
+            {
+              message: text,
+              sender: "user",
+              key: Date.now() + Math.random(),
+            },
+          ];
+          setMessages(userChat);
+          setIsLoading(true);
+          const response = getChatbotResponse(text);
+          setTimeout(() => {
+            setMessages([
+              ...userChat,
+              {
+                message: response.message,
+                sender: "robot",
+                key: Date.now() + Math.random(),
+              },
+            ]);
+            setIsLoading(false);
+          }, 1000);
+        }
+
+        const quickReplies = [
+          "👋 Hi", "🚀 Projects", "🛠️ Skills", "🎓 Education",
+          "🤖 AI/ML", "💼 Internship", "📞 Contact",
+          "👍 Yes", "👎 No", "😄 Nice", "👏 Good job",
+          "🤔 Tell me more", "❓ Help",
+        ];
+
         return (
-          <div className="chat-input-container">
-            <input
-              placeholder="Send a message to Chatbot"
-              size="30"
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  sendMessage();
-                }
-              }}
-              className="chat-input"
-            />
-            <button onClick={sendMessage} className="chat-send-button">
-              Send
-            </button>
+          <div className="chat-input-wrapper">
+            <div className="quick-replies">
+              {quickReplies.map((reply) => (
+                <button
+                  key={reply}
+                  className="quick-reply-chip"
+                  onClick={() => sendQuickReply(reply)}
+                  disabled={isLoading}
+                >
+                  {reply}
+                </button>
+              ))}
+            </div>
+            <div className="chat-input-container">
+              <input
+                placeholder="Send a message to Chatbot"
+                size="30"
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    sendMessage();
+                  }
+                }}
+                className="chat-input"
+              />
+              <button onClick={sendMessage} className="chat-send-button">
+                Send
+              </button>
+            </div>
           </div>
         );
       }
