@@ -206,18 +206,37 @@
       function App() {
         const [messages, setMessages] = React.useState([]);
         const [isLoading, setIsLoading] = React.useState(false);
+        const [inputPosition, setInputPosition] = React.useState("bottom");
+
+        function toggleInputPosition() {
+          setInputPosition((prev) => (prev === "top" ? "bottom" : "top"));
+        }
+
+        const chatInputEl = (
+          <ChatInput
+            messages={messages}
+            setMessages={setMessages}
+            setIsLoading={setIsLoading}
+            isLoading={isLoading}
+          />
+        );
 
         return (
           <>
           <Navbar />
-          <div className="chat-main-container">
-            <ChatInput
-              messages={messages}
-              setMessages={setMessages}
-              setIsLoading={setIsLoading}
-              isLoading={isLoading}
-            />
+          <div className={`chat-main-container ${inputPosition === "bottom" ? "input-bottom" : "input-top"}`}>
+            <button
+              onClick={toggleInputPosition}
+              className="position-toggle-btn"
+              title={inputPosition === "top" ? "Move input to bottom" : "Move input to top"}
+            >
+              <span className={`toggle-arrow ${inputPosition === "top" ? "arrow-down" : "arrow-up"}`}>
+                ⇅
+              </span>
+            </button>
+            {inputPosition === "top" && chatInputEl}
             <ChatMessageSpread messages={messages} isLoading={isLoading} />
+            {inputPosition === "bottom" && chatInputEl}
           </div>
           </>
         );
