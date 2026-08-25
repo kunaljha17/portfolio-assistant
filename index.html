@@ -113,6 +113,8 @@
 
         function sendQuickReply(text) {
           if (isLoading) return;
+          // Strip emoji prefix for clean matching, keep original for display
+          const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}]/gu, "").trim();
           const userChat = [
             ...messages,
             {
@@ -123,7 +125,7 @@
           ];
           setMessages(userChat);
           setIsLoading(true);
-          const response = getChatbotResponse(text);
+          const response = getChatbotResponse(cleanText);
           setTimeout(() => {
             setMessages([
               ...userChat,

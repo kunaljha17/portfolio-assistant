@@ -264,7 +264,7 @@ const chatbotResponses = [
   },
 
   {
-    keywords: ["okay", "ok", "k", "alright", "aight"],
+    keywords: ["okay", "ok", "alright", "aight"],
     response:
       "Alright! 👍 Let me know if there's anything else you'd like to ask about Kunal."
   },
@@ -356,7 +356,8 @@ function getChatbotResponse(userInput) {
   const input = userInput
     .toLowerCase()
     .trim()
-    .replace(/[^\w\s]/gi, "");
+    .replace(/[^\w\s]/gi, "")
+    .trim();
  
   // Check empty input
   if (!input) {
