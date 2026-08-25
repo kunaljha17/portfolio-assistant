@@ -1,0 +1,229 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="response.js"></script>
+    <script type="text/babel">
+      //navbar component
+      function Navbar() {
+        return (
+          <div>
+            <div className="navbar">
+              <div className="navbar-title">
+                <span className="navbar-name">Kunal Kumar</span>
+                <span className="navbar-sub">
+                  Portfolio Assistant — ask something about Kunal Kumar's
+                  portfolio
+                </span>
+              </div>
+              <div className="navbar-links">
+                <a
+                  href="https://leetcode.com/u/kunaljha17/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-link"
+                >
+                  🧩 LeetCode
+                </a>
+                <a
+                  href="https://github.com/kunaljha17"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-link"
+                >
+                  💻 GitHub
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/kunal-kumar-jha01705"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-link"
+                >
+                  🔗 LinkedIn
+                </a>
+                <a
+                  href="https://wa.me/918789625512"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-link"
+                >
+                  💬 WhatsApp
+                </a>
+              </div>
+            </div>
+            <div className="jhagit-blink-wrap">
+              <a
+                href="https://jhagit.kunalkj.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="jhagit-blink"
+              >
+                🚀 Latest Project: jhaGit — Visit jhagit.kunalkj.dev
+              </a>
+            </div>
+          </div>
+        );
+      }
+
+      //component 1
+      function ChatInput({ messages, setMessages, setIsLoading, isLoading }) {
+        const [inputText, setInputText] = React.useState("");
+
+        function sendMessage() {
+          if (!inputText.trim() || isLoading) return; //if empty inputText
+
+          const userChat = [
+            ...messages,
+            {
+              message: inputText,
+              sender: "user",
+              key: Date.now() + Math.random(),
+            },
+          ];
+          setMessages(userChat);
+          setIsLoading(true);
+          const response = getChatbotResponse(inputText);
+          console.log(response);
+          setInputText("");
+          setTimeout(() => {
+            setMessages([
+              ...userChat,
+              {
+                message: response.message,
+                sender: "robot",
+                key: Date.now() + Math.random(),
+              },
+            ]);
+
+            setIsLoading(false);
+          }, 1000);
+        }
+
+        return (
+          <div className="chat-input-container">
+            <input
+              placeholder="Send a message to Chatbot"
+              size="30"
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  sendMessage();
+                }
+              }}
+              className="chat-input"
+            />
+            <button onClick={sendMessage} className="chat-send-button">
+              Send
+            </button>
+          </div>
+        );
+      }
+
+      //component 2
+      function ChatMessage({ message, sender }) {
+        // const message = props.message;
+        // const sender = props.sender;
+        // const { message, sender } = props;
+
+        /*
+                if (sender === 'robot') {
+                  return (
+                    <div>
+                      <img src="robot.png" width="50" />
+                      {message}
+                    </div>
+                  );
+                }
+                */
+
+        return (
+          <div
+            className={`${sender === "robot" ? "robot-message" : "user-message"}`}
+          >
+            {sender === "robot" && (
+              <img
+                src="https://res.cloudinary.com/dzffc9b1p/image/upload/v1785868809/hacker_cpgvxj.png"
+                className="chat-icon"
+              />
+            )}
+            <div className="chat-text">{message}</div>
+            {sender === "user" && (
+              <img
+                src="https://res.cloudinary.com/dzffc9b1p/image/upload/v1785868809/man_mzxes8.png"
+                className="chat-icon"
+              />
+            )}
+          </div>
+        );
+      }
+
+      // component 3
+      function ChatMessageSpread({ messages, isLoading }) {
+        const chatMessageSpreadRef = React.useRef(null);
+        React.useEffect(() => {
+          if (chatMessageSpreadRef.current) {
+            chatMessageSpreadRef.current.scrollTop =
+              chatMessageSpreadRef.current.scrollHeight;
+          }
+        }, [messages, isLoading]);
+
+        return (
+          <div className="chat-message-spread" ref={chatMessageSpreadRef}>
+            {messages.map((message) => (
+              <ChatMessage
+                key={message.key}
+                message={message.message}
+                sender={message.sender}
+              />
+            ))}
+            {isLoading && (
+              <div className="robot-message">
+                <img
+                  src="https://res.cloudinary.com/dzffc9b1p/image/upload/v1785868809/hacker_cpgvxj.png"
+                  className="chat-icon"
+                />
+                <div className="loader"></div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      //main component
+      function App() {
+        const [messages, setMessages] = React.useState([]);
+        const [isLoading, setIsLoading] = React.useState(false);
+
+        return (
+          <>
+          <Navbar />
+          <div className="chat-main-container">
+            <ChatInput
+              messages={messages}
+              setMessages={setMessages}
+              setIsLoading={setIsLoading}
+              isLoading={isLoading}
+            />
+            <ChatMessageSpread messages={messages} isLoading={isLoading} />
+          </div>
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
